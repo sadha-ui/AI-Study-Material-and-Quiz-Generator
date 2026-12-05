@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+quiz_history.db
+.env
+.venv/
+venv/

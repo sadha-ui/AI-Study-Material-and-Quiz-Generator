@@ -1,0 +1,6 @@
+streamlit
+pypdf
+ollama
+reportlab
+fastapi
+uvicorn
