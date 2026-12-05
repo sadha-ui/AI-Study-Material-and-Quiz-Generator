@@ -1,0 +1,222 @@
+{
+  "name": "AI Study Generator Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "study-generator",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "72ef9903-b47e-49fd-bbf1-d962a3392493",
+      "name": "Webhook",
+      "webhookId": "e4bfa261-f886-429c-a948-89829dc2c6ff"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Study Generator workflow received the request\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "450f8234-1301-4b15-8633-008030765aff",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c234bce8-58be-451a-98ae-4b23b673feae",
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "output_approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "12676169-d24e-47ce-84a2-66393e561031",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "Y33nKLtaBYRVS3gc",
+          "mode": "list",
+          "cachedResultName": "Approved_Study_Outputs",
+          "cachedResultUrl": "/projects/fjRz1bQelqq772Nc/datatables/Y33nKLtaBYRVS3gc"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "output_id": "={{ $json.body.data.output_id }}",
+            "subject": "={{ $json.body.data.subject }}",
+            "pdf_name": "={{ $json.body.data.pdf_name }}",
+            "output_type": "={{ $json.body.data.output_type }}",
+            "content": "={{ $json.body.data.content }}",
+            "approval_status": "={{ $json.body.data.approval_status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "output_id",
+              "displayName": "output_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "pdf_name",
+              "displayName": "pdf_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "output_type",
+              "displayName": "output_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1fce7c37-9ede-476d-999b-7956810bedf8",
+      "name": "Insert row"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "002e53d6-9470-411a-8c36-eb29b85df77a",
+  "meta": {
+    "instanceId": "a9c297efab7ecec3178a713ba68268cb7199b8f6d4d47a5b2ebcb9379a6fe9f5"
+  },
+  "nodeGroups": [],
+  "id": "19bmQTbQg2A7d8Th",
+  "tags": []
+}
